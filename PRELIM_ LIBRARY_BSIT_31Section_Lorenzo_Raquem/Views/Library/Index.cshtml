@@ -1,0 +1,75 @@
+﻿@model List<PRELIM_LIBRARY_BSIT_31Section_Lorenzo_Raquem.Models.Book>
+
+@{
+    ViewData["Title"] = "Library Book List";
+}
+
+<h1 class="mb-4">📚 Library Book List</h1>
+
+<!-- ✅ Alert messages -->
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+
+<!-- ✅ Book table -->
+@if (Model != null && Model.Any())
+{
+    <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Book Title</th>
+                <th>Author</th>
+                <th>Genre</th>
+                <th>Is Available</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var book in Model)
+            {
+                <tr>
+                    <td>@book.Title</td>
+                    <td>@book.Author?.Name</td>
+                    <td>@book.Genre</td>
+                    <td>@(book.IsAvailable ? "✅ Yes" : "❌ No")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p><em>No books in the library yet. Add one below!</em></p>
+}
+
+<hr />
+
+<!-- ✅ Add new book form -->
+<h2>Add New Book</h2>
+<form asp-controller="Library" asp-action="AddBook" method="post">
+    <div class="mb-2">
+        <label class="form-label">Title</label>
+        <input type="text" name="title" class="form-control" required />
+    </div>
+    <div class="mb-2">
+        <label class="form-label">ISBN</label>
+        <input type="text" name="isbn" class="form-control" required />
+    </div>
+    <div class="mb-2">
+        <label class="form-label">Genre</label>
+        <input type="text" name="genre" class="form-control" required />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Author ID</label>
+        <input type="number" name="authorId" class="form-control" required />
+    </div>
+    <button type="submit" class="btn btn-primary">➕ Add Book</button>
+</form>
